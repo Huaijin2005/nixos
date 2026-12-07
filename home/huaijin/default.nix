@@ -8,7 +8,7 @@
   # 此文件定义用户 huaijin 的所有 home 级别配置。
   # 通过模块化拆分，每个子模块管理一个领域的配置：
   #   - modules/dotfiles.nix → 通用 dotfiles 可变链接
-  #   - modules/wms/niri-dms → DMS 用户服务和 Niri/DMS 配置链接
+  #   - modules/desktop/niri-dms → DMS 用户服务和 Niri/DMS 配置链接
   #   - modules/shell.nix  → Fish + zsh/tmux 软件包
   #   - modules/terminal.nix → Kitty/Ghostty/WezTerm 软件包
   #   - modules/fonts.nix  → 字体包 + fontconfig
@@ -21,8 +21,8 @@
   imports = [
     # 为当前用户选用 VS Code 和 Nix 开发工具
     ../../modules/editors
-    ../../modules/wms/niri-dms/home.nix
-    ../../modules/wms/niri-dms/dotfiles.nix
+    ../../modules/desktop/niri-dms/home.nix
+    ../../modules/desktop/niri-dms/dotfiles.nix
 
     # ----------------------------------------------------------
     # 新增：home 子模块

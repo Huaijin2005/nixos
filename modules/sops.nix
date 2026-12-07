@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 {
   # ============================================================
@@ -10,6 +10,8 @@
   #   2. 用户 age 密钥 — 手动 sops updatekeys 时使用
   # 加密规则定义在项目根目录的 .sops.yaml 中。
   # ============================================================
+
+  nix.settings.netrc-file = lib.mkDefault config.sops.templates."nix-netrc".path;
 
   sops = {
     # 默认的加密文件路径（相对于此模块文件的位置）
@@ -60,7 +62,7 @@
     # 用途：
     #   - nix-daemon 拉取私有 flake 时使用（root）
     #   - nix flake update 时使用（wheel 组成员，如 huaijin）
-    # 在 configuration.nix 中通过 nix.settings.netrc-file 引用
+    # 通过本模块的 nix.settings.netrc-file 提供给 Nix
     templates."nix-netrc" = {
       content = ''
         machine github.com

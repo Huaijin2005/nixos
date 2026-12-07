@@ -1,12 +1,10 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   # ============================================================
   # 字体配置 (home/huaijin/modules/fonts.nix)
   # ============================================================
-  # 用户级别字体管理。
-  # 系统级字体已在 hosts/nixos-vm/configuration.nix 安装。
-  # 这里安装额外的用户专属字体和 fontconfig 设置。
+  # 安装用户字体并配置字体回退。
   # ============================================================
 
   # 用户级字体包
@@ -20,11 +18,15 @@
     nerd-fonts.fira-mono
     nerd-fonts.fira-code
     # ----------------------------------------------------------
-    # 中文编程字体
+    # 中文及 CJK 字体
     # ----------------------------------------------------------
     lxgw-wenkai-screen # 屏幕优化版（含等宽变体）
-    # ponytail: lxgw-wenkai-mono 不在 nixpkgs 中，
-    # lxgw-wenkai-screen 本身也适合代码编辑
+    lxgw-wenkai
+    lxgw-wenkai-tc
+    source-han-serif
+    source-han-sans
+    noto-fonts-cjk-sans
+    noto-fonts-cjk-serif
   ];
 
   # ============================================================

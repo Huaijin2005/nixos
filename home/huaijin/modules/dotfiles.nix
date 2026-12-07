@@ -9,7 +9,7 @@ in
   # ============================================================
   # dotfiles 链接清单 (home/huaijin/modules/dotfiles.nix)
   # ============================================================
-  # 本模块管理通用 dotfiles 链接，桌面专用链接在 modules/wms/niri-dms。
+  # 本模块管理通用 dotfiles 链接，桌面专用链接在 modules/desktop/niri-dms。
   #
   # 原则：
   #   1. dotfiles 中的文件保持普通文件，不做 Nix 化改写；

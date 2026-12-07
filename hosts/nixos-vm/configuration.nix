@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   # ============================================================
@@ -46,24 +46,6 @@
     LC_TIME = "en_US.UTF-8";
   };
 
-  # ----------------------------------------------------------
-  # 中文输入法：Fcitx5 + Rime
-  # ----------------------------------------------------------
-  i18n.inputMethod = {
-    type = "fcitx5"; # 使用 Fcitx5 输入法框架
-    fcitx5 = {
-      # 启用 Wayland 前端
-      waylandFrontend = true;
-      # 输入法插件列表
-      addons = with pkgs; [
-        fcitx5-rime # Rime 输入法引擎（中文）
-        rime-ice # 开源简体中文词库（雾凇拼音）
-        fcitx5-gtk # GTK 程序输入支持
-        librime-lua # Rime Lua 脚本扩展（Rime Ice 依赖）
-      ];
-    };
-  };
-
   # ============================================================
   # 键盘布局
   # ============================================================
@@ -72,51 +54,6 @@
     layout = "us";
     variant = "";
   };
-
-  # ============================================================
-  # PipeWire 音频服务
-  # ============================================================
-  # PipeWire 是现代的 Linux 音频/视频流服务，替代 PulseAudio 和 JACK
-  # 几乎所有 Wayland 桌面环境都需要它
-  services.pipewire = {
-    enable = true;
-    # ALSA 兼容层：让使用 ALSA 的老程序也能发声
-    alsa.enable = true;
-    # PulseAudio 兼容层：让使用 PulseAudio 的程序也能工作
-    pulse.enable = true;
-    # JACK 兼容层：专业音频程序（如 DAW）需要
-    jack.enable = true;
-  };
-
-  # ============================================================
-  # D-Bus 服务
-  # ============================================================
-  # gnome-keyring：密钥管理服务，SSH agent、密码存储等
-  services.dbus.packages = with pkgs; [
-    gnome-keyring
-  ];
-
-  # ============================================================
-  # 系统字体
-  # ============================================================
-  # 系统级别安装字体，保证所有用户都能使用
-  # 用户级别的字体安装在 home/huaijin/modules/fonts.nix 中管理
-  fonts.packages = with pkgs; [
-    # 中文像素优化字体（屏幕阅读用）
-    lxgw-wenkai-screen
-    # 中文字体系列
-    lxgw-wenkai
-    lxgw-wenkai-tc
-    # 思源系列：泛 CJK 字体（支持中日韩）
-    source-han-serif # 衬线字体
-    source-han-sans # 无衬线字体
-    # Noto CJK 字体（Google 出品，覆盖中日韩）
-    noto-fonts-cjk-sans
-    noto-fonts-cjk-serif
-    # FiraCode Nerd Font：编程字体 + Nerd Font 图标补丁
-    # 用于终端、代码编辑器和各类状态栏图标显示
-    nerd-fonts.fira-code
-  ];
 
   # ============================================================
   # Shell 支持
@@ -170,24 +107,6 @@
       Port 443
       User git
   '';
-
-  # ============================================================
-  # VS Code FHS 环境
-  # ============================================================
-  # nix-ld：允许 VS Code 运行非 Nix 编译的二进制文件
-  # VS Code 的插件市场中有很多预编译的二进制文件需要它
-  programs.nix-ld.enable = true;
-
-  # ============================================================
-  # Nix 设置
-  # ============================================================
-  # 注意：nix.settings.experimental-features 和 allowUnfree
-  # 已移至 modules/default.nix（所有 host 共享）
-  nix.settings = {
-    # GitHub 认证：使用 SOPS 生成的 netrc 文件
-    # 此文件由 modules/sops.nix 中的模板自动生成
-    netrc-file = config.sops.templates."nix-netrc".path;
-  };
 
   # ============================================================
   # 系统版本锁定

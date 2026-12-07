@@ -39,14 +39,14 @@
 ### 核心文件
 
 - `home/huaijin/modules/dotfiles.nix` 管理通用可变链接，并在用户激活前检查 dotfiles 目录。
-- `modules/wms/niri-dms/` 集中管理 Niri、DMS 系统与用户模块，以及桌面专用 dotfiles 链接。
+- `modules/desktop/niri-dms/` 集中管理 Niri、DMS 系统与用户模块，以及桌面专用 dotfiles 链接。
 - `home/huaijin/modules/terminal.nix`：只安装 kitty/ghostty/wezterm；配置由 dotfiles 提供。
 - `home/huaijin/modules/shell.nix`：fish 继续由 HM 生成；zsh/tmux 只安装软件包，配置由 dotfiles 提供。
 - `home/huaijin/modules/tools.nix`：只安装工具；配置由 dotfiles 提供。
 - `home/huaijin/config/neovim.nix`：只安装 neovim；LazyVim 配置由 dotfiles 提供。
 - `home/huaijin/config/fcitx5.nix` 记录输入法链接位置。DMS 主题链接由桌面模块管理。
 - `home/huaijin/config/gtk.nix`：GTK 设置/fontconfig 继续由 HM 生成；主题资产链接在 `dotfiles.nix`。
-- `home/huaijin/modules/fonts.nix`：新增 `nerd-fonts.code-new-roman`、`nerd-fonts.fira-mono`。
+- `home/huaijin/modules/fonts.nix` 安装用户的 Nerd Fonts 和 CJK 字体，并设置 fontconfig 回退顺序。
 - `modules/editors/` 共享的 Home Manager 编辑器模块，由每台机器上的各个用户按需导入。
 
 ### 按用户启用编辑器
@@ -72,20 +72,31 @@
 
 | 导入路径 | 作用 |
 | --- | --- |
-| `modules/wms/niri-dms/` | 在 NixOS 主机启用 Niri、Dux Greeter（原 DMS Greeter）和 Niri 的桌面门户。 |
-| `modules/wms/niri-dms/home.nix` | 在 Home Manager 用户配置中安装 DMS，并启用 systemd 用户服务。该入口通过 `inputs.dms` 导入上游模块。仓库的 Flake 已通过 `home-manager.extraSpecialArgs` 传入 `inputs`。 |
-| `modules/wms/niri-dms/dotfiles.nix` | 可选地从用户的 `~/dotfiles` 链接 Niri、DMS 和 Fcitx5 的 DMS 主题，包含旧的 `~/.config/DankMaterialShell` 兼容路径。选择此入口时需准备对应源文件。 |
+| `modules/desktop/niri-dms/` | 在 NixOS 主机启用 Niri、Dux Greeter（原 DMS Greeter）和 Niri 的桌面门户。 |
+| `modules/desktop/niri-dms/home.nix` | 在 Home Manager 用户配置中安装 DMS，并启用 systemd 用户服务。该入口通过 `inputs.dms` 导入上游模块。仓库的 Flake 已通过 `home-manager.extraSpecialArgs` 传入 `inputs`。 |
+| `modules/desktop/niri-dms/dotfiles.nix` | 可选地从用户的 `~/dotfiles` 链接 Niri、DMS 和 Fcitx5 的 DMS 主题，包含旧的 `~/.config/DankMaterialShell` 兼容路径。选择此入口时需准备对应源文件。 |
 
-`nixos-vm` 已导入主机入口，`huaijin` 已导入两个用户入口。其他主机或用户按需添加对应的 `imports`。Niri 和图形登录由主机选择，DMS 面板和链接由各用户选择。PipeWire 和通用输入法设置仍由主机配置。
+`nixos-vm` 已导入主机入口，`huaijin` 已导入两个用户入口。其他主机或用户按需添加对应的 `imports`。Niri 和图形登录由主机选择，DMS 面板和链接由各用户选择。桌面基础服务和输入法由下面的独立主机模块提供。
 
 模块的开关使用可覆盖的默认值。比如用户可以启用日历集成，或者只导入 `home.nix` 并用 Home Manager 的 DMS 选项管理自己的设置。
 
 ```nix
 {
-  imports = [ ../../modules/wms/niri-dms/home.nix ];
+  imports = [ ../../modules/desktop/niri-dms/home.nix ];
   programs.dank-material-shell.enableCalendarEvents = true;
 }
 ```
+
+### 按主机启用基础模块
+
+`hosts/nixos-vm/default.nix` 已导入以下模块。其他主机可以按需选用，并用自己的 NixOS 设置覆盖模块默认值。
+
+| 导入路径 | 作用 |
+| --- | --- |
+| `modules/input/fcitx5-rime.nix` | 配置 Fcitx5 Wayland 前端、Rime、雾凇拼音及相关插件。用户词库和主题仍由 Home Manager 链接。 |
+| `modules/desktop/` | 提供 PipeWire 及 ALSA、PulseAudio、JACK 兼容层，并注册 GNOME Keyring 的 D-Bus 服务。 |
+| `modules/compatible/nix-ld.nix` | 为需要运行预编译 Linux 程序的主机启用 `nix-ld`。 |
+| `modules/sops.nix` | 管理本仓库的加密设置，生成 GitHub 认证模板，并通过 `nix.settings.netrc-file` 将模板路径提供给 Nix。 |
 
 ### 链接形式
 
@@ -155,7 +166,7 @@ home/huaijin/
 
 | 文件 | 状态 | 说明 |
 |------|------|------|
-| `modules/wms/niri-dms/home.nix` | ✅ | DMS 安装和 systemd 用户服务，现由用户按需导入 |
+| `modules/desktop/niri-dms/home.nix` | ✅ | DMS 安装和 systemd 用户服务，现由用户按需导入 |
 | `home/huaijin/modules/shell.nix` | ✅ | Fish 由 HM 生成；zsh/tmux 配置由 dotfiles 提供（2026-11-14） |
 | `home/huaijin/modules/terminal.nix` | ✅ | 只安装 kitty/ghostty/wezterm；配置由 dotfiles 提供（2026-11-14） |
 | `home/huaijin/modules/fonts.nix` | ✅ | 字体包 + fontconfig；新增 CodeNewRoman/FiraMono（2026-11-14） |
@@ -218,7 +229,7 @@ home/huaijin/
 | `modules/default.nix` | ~35 | 修改 |
 | `modules/sops.nix` | ~97 | 修改 |
 | `modules/editors/` | 4 个模块 | 共享的 VS Code 和 Nix 开发工具 |
-| `modules/wms/niri-dms/` | 3 个模块 | Niri/DMS 主机入口、用户入口和可选链接 |
+| `modules/desktop/niri-dms/` | 3 个模块 | Niri/DMS 主机入口、用户入口和可选链接 |
 | `hosts/nixos-vm/configuration.nix` | ~226 | 修改 |
 | `home/huaijin/default.nix` | ~80 | 修改 |
 | `home/huaijin/modules/dotfiles.nix` | ~117 | 新增（2026-11-14） |
