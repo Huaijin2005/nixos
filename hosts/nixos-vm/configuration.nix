@@ -52,7 +52,7 @@
   i18n.inputMethod = {
     type = "fcitx5"; # 使用 Fcitx5 输入法框架
     fcitx5 = {
-      # 启用 Wayland 前端（niri 是 Wayland 合成器，必须启用此项）
+      # 启用 Wayland 前端
       waylandFrontend = true;
       # 输入法插件列表
       addons = with pkgs; [
@@ -71,27 +71,6 @@
   services.xserver.xkb = {
     layout = "us";
     variant = "";
-  };
-
-  # ============================================================
-  # Niri Wayland 合成器
-  # ============================================================
-  # Niri：滚动式平铺 Wayland 合成器
-  # 详细配置（快捷键、动画、窗口规则）在 home-manager 中通过
-  # home/huaijin/config/niri.nix 管理
-  programs.niri.enable = true;
-
-  # ============================================================
-  # 显示管理器（图形登录界面）
-  # ============================================================
-  # DMS Greeter：基于 Dank Material Shell 的 Wayland 登录界面
-  # 使用 niri 合成器渲染登录界面，与桌面环境风格统一
-  services.displayManager.dms-greeter = {
-    enable = true;
-    # 指定登录界面用什么 Wayland 合成器渲染
-    compositor.name = "niri";
-    # 注意：dms-greeter 使用的 niri 实例独立于用户桌面的 niri，
-    # 两者不会冲突
   };
 
   # ============================================================
@@ -116,26 +95,6 @@
   services.dbus.packages = with pkgs; [
     gnome-keyring
   ];
-
-  # ============================================================
-  # XDG 桌面门户 (Desktop Portal)
-  # ============================================================
-  # 桌面门户是 Wayland 应用与系统交互的桥梁：
-  # 文件选择器、屏幕截图、屏幕录制等都需要它
-  xdg.portal = {
-    enable = true;
-    # 默认门户后端（优先级从高到低）
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-gtk # GTK 风格的文件选择器
-    ];
-    config = {
-      niri = {
-        # 屏幕录制/截图使用 GNOME 门户后端
-        "org.freedesktop.impl.portal.ScreenCast" = "gnome";
-        "org.freedesktop.impl.portal.Screenshot" = "gnome";
-      };
-    };
-  };
 
   # ============================================================
   # 系统字体

@@ -49,18 +49,7 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "hm-backup"; # ← 自动备份同名文件到 .hm-backup
-              # 让 DMS 的 home-manager 模块对所有用户可用
-              # sharedModules 中的模块会与每个用户的 home-manager 配置自动合并
-              sharedModules = [
-                # DMS (Dank Material Shell) home-manager 模块
-                # 提供 programs.dank-material-shell.* 配置选项
-                inputs.dms.homeModules.dank-material-shell
-                # 注意：不导入 inputs.dms.homeModules.niri
-                # 该模块依赖 niri-flake 的 config.lib.niri.actions，
-                # 我们使用 nixpkgs 的 programs.niri，不需要 niri-flake。
-                # niri 的 config include 由我们手动管理
-                # （在 config/niri.nix 中生成 config.kdl wrapper）
-              ];
+              extraSpecialArgs = { inherit inputs; };
               users.huaijin = import ./home/huaijin;
             };
           }

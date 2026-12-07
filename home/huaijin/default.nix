@@ -7,36 +7,37 @@
   # ============================================================
   # 此文件定义用户 huaijin 的所有 home 级别配置。
   # 通过模块化拆分，每个子模块管理一个领域的配置：
-  #   - modules/dms.nix    → DMS 桌面面板
-  #   - modules/shell.nix  → Zsh/Fish/Tmux/Starship
-  #   - modules/terminal.nix → Kitty/Ghostty/WezTerm
+  #   - modules/dotfiles.nix → 通用 dotfiles 可变链接
+  #   - modules/wms/niri-dms → DMS 用户服务和 Niri/DMS 配置链接
+  #   - modules/shell.nix  → Fish + zsh/tmux 软件包
+  #   - modules/terminal.nix → Kitty/Ghostty/WezTerm 软件包
   #   - modules/fonts.nix  → 字体包 + fontconfig
   #   - modules/tools.nix  → yazi/lazygit/fastfetch 等工具
-  #   - config/niri.nix    → niri 合成器配置（写入 hm.kdl）
-  #   - config/neovim.nix  → neovim 配置（链接 dotfiles）
-  #   - config/fcitx5.nix  → 输入法用户配置
-  #   - config/gtk.nix     → GTK 主题 + 光标 + 设置
+  #   - config/neovim.nix  → neovim 软件包（配置由 dotfiles 管）
+  #   - config/fcitx5.nix  → 输入法配置说明（链接由 dotfiles 管）
+  #   - config/gtk.nix     → GTK 设置 + 光标（主题资产由 dotfiles 管）
   # ============================================================
 
   imports = [
-    # 现有：编辑器/LSP 配置（保留不变）
-    ../../modules/home/editor
+    # 为当前用户选用 VS Code 和 Nix 开发工具
+    ../../modules/editors
+    ../../modules/wms/niri-dms/home.nix
+    ../../modules/wms/niri-dms/dotfiles.nix
 
     # ----------------------------------------------------------
     # 新增：home 子模块
     # ----------------------------------------------------------
-    ./modules/dms.nix      # DMS 桌面面板 + niri 集成
+    ./modules/dotfiles.nix # 通用 dotfiles 链接
     ./modules/shell.nix    # Zsh + Fish + Tmux + Starship
     ./modules/terminal.nix # Kitty + Ghostty + WezTerm
     ./modules/fonts.nix    # 字体包 + fontconfig 首选顺序
     ./modules/tools.nix    # yazi + lazygit + fastfetch + eza 等
 
     # ----------------------------------------------------------
-    # 新增：复杂配置文件（直接链接 dotfiles）
+    # 复杂配置文件（具体链接见 modules/dotfiles.nix）
     # ----------------------------------------------------------
-    ./config/niri.nix      # Niri 合成器主配置 → hm.kdl
-    ./config/neovim.nix    # Neovim + LazyVim 完整配置
-    ./config/fcitx5.nix    # Fcitx5 + Rime 输入法配置
+    ./config/neovim.nix    # Neovim 软件包
+    ./config/fcitx5.nix    # Fcitx5 + Rime 输入法说明
     ./config/gtk.nix       # GTK 主题 + 光标 + 字体设置
   ];
 

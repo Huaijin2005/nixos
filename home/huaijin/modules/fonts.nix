@@ -13,11 +13,15 @@
   home.packages = with pkgs; [
     # ----------------------------------------------------------
     # Nerd Fonts：带图标的编程字体补丁
-    # FiraCode：带连字（ligatures）的现代编程字体
-    # 替代原 dotfiles 中的 CodeNewRoman Nerd Font（nixpkgs 中不存在）
+    # dotfiles 中的终端配置使用 CodeNewRoman / FiraMono，
+    # 这里安装对应字体，保证链接 dotfiles 后字体正常。
+    # ----------------------------------------------------------
+    nerd-fonts.code-new-roman
+    nerd-fonts.fira-mono
     nerd-fonts.fira-code
     # ----------------------------------------------------------
     # 中文编程字体
+    # ----------------------------------------------------------
     lxgw-wenkai-screen # 屏幕优化版（含等宽变体）
     # ponytail: lxgw-wenkai-mono 不在 nixpkgs 中，
     # lxgw-wenkai-screen 本身也适合代码编辑
