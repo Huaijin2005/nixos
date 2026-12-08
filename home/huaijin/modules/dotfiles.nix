@@ -59,6 +59,8 @@ in
   # ~/.local/share 下的数据文件
   # ============================================================
   xdg.dataFile = {
+    # 主机的 modules/input/fcitx5-rime.nix 安装输入法。
+    # DMS 专用主题由 modules/desktop/niri-dms/dotfiles.nix 链接。
     # Fcitx5 / Rime：只链接自定义文件，不链接整个 rime 目录，
     # 避免 Rime 运行时生成的 build/userdb 文件写进 dotfiles。
     "fcitx5/rime/default.custom.yaml".source =

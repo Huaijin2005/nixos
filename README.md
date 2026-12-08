@@ -44,7 +44,7 @@
 - `home/huaijin/modules/shell.nix`：fish 继续由 HM 生成；zsh/tmux 只安装软件包，配置由 dotfiles 提供。
 - `home/huaijin/modules/tools.nix`：只安装工具；配置由 dotfiles 提供。
 - `home/huaijin/config/neovim.nix`：只安装 neovim；LazyVim 配置由 dotfiles 提供。
-- `home/huaijin/config/fcitx5.nix` 记录输入法链接位置。DMS 主题链接由桌面模块管理。
+- `home/huaijin/modules/dotfiles.nix` 链接通用 Rime 自定义文件和输入法主题。DMS 主题链接由桌面模块管理。
 - `home/huaijin/config/gtk.nix`：GTK 设置/fontconfig 继续由 HM 生成；主题资产链接在 `dotfiles.nix`。
 - `home/huaijin/modules/fonts.nix` 安装用户的 Nerd Fonts 和 CJK 字体，并设置 fontconfig 回退顺序。
 - `modules/editors/` 共享的 Home Manager 编辑器模块，由每台机器上的各个用户按需导入。
@@ -74,9 +74,13 @@
 | --- | --- |
 | `modules/desktop/niri-dms/` | 在 NixOS 主机启用 Niri、Dux Greeter（原 DMS Greeter）和 Niri 的桌面门户。 |
 | `modules/desktop/niri-dms/home.nix` | 在 Home Manager 用户配置中安装 DMS，并启用 systemd 用户服务。该入口通过 `inputs.dms` 导入上游模块。仓库的 Flake 已通过 `home-manager.extraSpecialArgs` 传入 `inputs`。 |
-| `modules/desktop/niri-dms/dotfiles.nix` | 可选地从用户的 `~/dotfiles` 链接 Niri、DMS 和 Fcitx5 的 DMS 主题，包含旧的 `~/.config/DankMaterialShell` 兼容路径。选择此入口时需准备对应源文件。 |
+| `modules/desktop/niri-dms/dotfiles.nix` | 可选地从用户的 `~/dotfiles` 链接 Niri、门户路由、DMS 和 Fcitx5 的 DMS 主题，包含旧的 `~/.config/DankMaterialShell` 兼容路径。选择此入口时需准备对应源文件。 |
 
 `nixos-vm` 已导入主机入口，`huaijin` 已导入两个用户入口。其他主机或用户按需添加对应的 `imports`。Niri 和图形登录由主机选择，DMS 面板和链接由各用户选择。桌面基础服务和输入法由下面的独立主机模块提供。
+
+DMS 的应用设置、剪贴板设置、插件配置和主题来自 dotfiles，Niri 的 DMS 配置片段也由同一份 dotfiles 提供。Home Manager 负责安装，并默认省略日历和 VPN 的可选依赖。动态主题和音频可视化沿用上游 Home Manager 模块的依赖默认值。在 dotfiles 提供启动入口前，NixOS 继续通过 Home Manager 的 systemd 用户服务启动 DMS。
+
+选择 dotfiles 入口的用户使用其中的 `xdg-desktop-portal/niri-portals.conf`。门户软件包仍由 Niri 的 NixOS 模块提供。
 
 模块的开关使用可覆盖的默认值。比如用户可以启用日历集成，或者只导入 `home.nix` 并用 Home Manager 的 DMS 选项管理自己的设置。
 
@@ -94,7 +98,7 @@
 | 导入路径 | 作用 |
 | --- | --- |
 | `modules/input/fcitx5-rime.nix` | 配置 Fcitx5 Wayland 前端、Rime、雾凇拼音及相关插件。用户词库和主题仍由 Home Manager 链接。 |
-| `modules/desktop/` | 提供 PipeWire 及 ALSA、PulseAudio、JACK 兼容层，并注册 GNOME Keyring 的 D-Bus 服务。 |
+| `modules/desktop/` | 提供 PipeWire 及 ALSA、PulseAudio、JACK 兼容层。 |
 | `modules/compatible/nix-ld.nix` | 为需要运行预编译 Linux 程序的主机启用 `nix-ld`。 |
 | `modules/sops.nix` | 管理本仓库的加密设置，生成 GitHub 认证模板，并通过 `nix.settings.netrc-file` 将模板路径提供给 Nix。 |
 
@@ -178,7 +182,7 @@ home/huaijin/
 |------|------|------|
 | `home/huaijin/config/niri.nix` | ✅ 已删除 | niri 配置完全由 dotfiles 接管（2026-11-14） |
 | `home/huaijin/config/neovim.nix` | ✅ | 只安装 neovim；LazyVim 配置由 dotfiles 提供 |
-| `home/huaijin/config/fcitx5.nix` | ✅ | 保留说明；通用 Rime 和主题链接由用户模块提供，DMS 主题由桌面模块提供 |
+| Fcitx5 / Rime | ✅ | 主机模块安装输入法，用户模块链接自定义文件和主题 |
 | `home/huaijin/config/gtk.nix` | ✅ | GTK 设置/光标由 HM；主题资产由 dotfiles 提供 |
 
 ### ✅ Phase 4: 入口文件更新 (已完成)
@@ -239,5 +243,4 @@ home/huaijin/
 | `home/huaijin/modules/tools.nix` | ~50 | 修改（2026-11-14） |
 | `home/huaijin/config/niri.nix` | — | 已删除（2026-11-14） |
 | `home/huaijin/config/neovim.nix` | ~13 | 修改（2026-11-14） |
-| `home/huaijin/config/fcitx5.nix` | ~16 | 修改（2026-11-14） |
 | `home/huaijin/config/gtk.nix` | ~62 | 修改（2026-11-14） |

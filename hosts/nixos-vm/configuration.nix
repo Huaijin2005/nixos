@@ -58,8 +58,8 @@
   # ============================================================
   # Shell 支持
   # ============================================================
-  # 系统级别启用 Zsh 和 Fish（使其可用作 login shell）
-  # 详细的 Zsh 配置（zim、别名、函数）在 home/huaijin/modules/shell.nix 中
+  # NixOS 安装 Zsh 和 Fish，并将它们注册为可用的登录 Shell。
+  # 用户的 Zsh 启动文件来自 dotfiles，Fish 交互配置由 Home Manager 生成。
   programs.zsh.enable = true;
   programs.fish.enable = true;
 

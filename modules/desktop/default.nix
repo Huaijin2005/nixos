@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, ... }:
 
 {
   services.pipewire = {
@@ -7,6 +7,4 @@
     pulse.enable = lib.mkDefault true;
     jack.enable = lib.mkDefault true;
   };
-
-  services.dbus.packages = [ pkgs.gnome-keyring ];
 }

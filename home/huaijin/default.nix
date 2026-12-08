@@ -9,12 +9,11 @@
   # 通过模块化拆分，每个子模块管理一个领域的配置：
   #   - modules/dotfiles.nix → 通用 dotfiles 可变链接
   #   - modules/desktop/niri-dms → DMS 用户服务和 Niri/DMS 配置链接
-  #   - modules/shell.nix  → Fish + zsh/tmux 软件包
+  #   - modules/shell.nix  → Fish 交互配置和 tmux 等工具
   #   - modules/terminal.nix → Kitty/Ghostty/WezTerm 软件包
   #   - modules/fonts.nix  → 字体包 + fontconfig
   #   - modules/tools.nix  → yazi/lazygit/fastfetch 等工具
   #   - config/neovim.nix  → neovim 软件包（配置由 dotfiles 管）
-  #   - config/fcitx5.nix  → 输入法配置说明（链接由 dotfiles 管）
   #   - config/gtk.nix     → GTK 设置 + 光标（主题资产由 dotfiles 管）
   # ============================================================
 
@@ -37,7 +36,6 @@
     # 复杂配置文件（具体链接见 modules/dotfiles.nix）
     # ----------------------------------------------------------
     ./config/neovim.nix    # Neovim 软件包
-    ./config/fcitx5.nix    # Fcitx5 + Rime 输入法说明
     ./config/gtk.nix       # GTK 主题 + 光标 + 字体设置
   ];
 

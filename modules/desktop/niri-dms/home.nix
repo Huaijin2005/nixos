@@ -5,18 +5,13 @@
 
   programs.dank-material-shell = {
     enable = lib.mkDefault true;
+    systemd.enable = lib.mkDefault true;
 
-    systemd = {
-      enable = lib.mkDefault true;
-      restartIfChanged = lib.mkDefault true;
-    };
-
-    enableSystemMonitoring = lib.mkDefault true;
-    enableDynamicTheming = lib.mkDefault true;
-    enableAudioWavelength = lib.mkDefault true;
+    # Keep the optional calendar and VPN packages out of the default profile.
     enableCalendarEvents = lib.mkDefault false;
     enableVPN = lib.mkDefault false;
-    enableClipboardPaste = lib.mkDefault true;
+
+    # The linked DMS config directory provides plugin_settings.json.
     managePluginSettings = lib.mkDefault false;
   };
 }

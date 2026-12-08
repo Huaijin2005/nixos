@@ -12,10 +12,9 @@
   # 具体的 dotfiles 链接见 home/huaijin/modules/dotfiles.nix。
   # ============================================================
 
-  # zsh / tmux 的配置由 dotfiles 提供；这里只安装软件包。
+  # NixOS 的 programs.zsh.enable 安装 Zsh，Zsh 和 tmux 的配置由 dotfiles 提供。
   # fnm、mise 是 dotfiles 的 zsh setup.zsh 会调用的工具。
   home.packages = with pkgs; [
-    zsh
     tmux
     # fnm 1.39.0 在当前 nixpkgs 里缺少 zstd-sys 需要的 pkg-config，
     # 这里补上构建依赖，避免 setup.zsh 调用 fnm 时报 command not found。
@@ -29,8 +28,8 @@
   # ============================================================
   # Fish Shell 配置（默认登录 shell）
   # ============================================================
-  # fish 保持由 Home Manager 生成，dotfiles 中的 fish 配置仅在
-  # 其他发行版使用。starship 配置通过 ~/.config/starship.toml 查找，
+  # NixOS 管理登录 Shell，Home Manager 生成 Fish 交互配置。
+  # dotfiles 中的 Fish 配置供其他发行版使用。Starship 读取 ~/.config/starship.toml，
   # 该文件由 modules/dotfiles.nix 链接。
   programs.fish = {
     enable = true;

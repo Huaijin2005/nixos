@@ -8,6 +8,8 @@ in
 {
   xdg.configFile = {
     "niri".source = lib.mkDefault (link "niri-dms/.config/niri");
+    "xdg-desktop-portal/niri-portals.conf".source =
+      lib.mkDefault (link "niri-dms/.config/xdg-desktop-portal/niri-portals.conf");
     "dms".source = lib.mkDefault dmsConfig;
     # Preserve the legacy path referenced by existing custom themes.
     "DankMaterialShell".source = lib.mkDefault dmsConfig;
