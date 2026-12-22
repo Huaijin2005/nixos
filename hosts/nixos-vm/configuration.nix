@@ -17,7 +17,11 @@
   # 引导加载器
   # ============================================================
   # systemd-boot：UEFI 系统的轻量引导管理器
-  boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot = {
+    enable = true;
+    # 只限制引导菜单中的 NixOS 代数，系统版本由每周 GC 单独清理。
+    configurationLimit = 5;
+  };
   # 允许从操作系统修改 EFI 启动项（安装/更新引导管理器时使用）
   boot.loader.efi.canTouchEfiVariables = true;
 
@@ -56,14 +60,6 @@
   };
 
   # ============================================================
-  # Shell 支持
-  # ============================================================
-  # NixOS 安装 Zsh 和 Fish，并将它们注册为可用的登录 Shell。
-  # 用户的 Zsh 启动文件来自 dotfiles，Fish 交互配置由 Home Manager 生成。
-  programs.zsh.enable = true;
-  programs.fish.enable = true;
-
-  # ============================================================
   # 用户配置
   # ============================================================
   users.users.huaijin = {
@@ -76,7 +72,6 @@
       "audio" # 访问音频设备
       "video" # 访问视频设备（屏幕亮度等）
     ];
-    shell = pkgs.fish; # 默认 shell 使用 Fish
   };
 
   # ============================================================

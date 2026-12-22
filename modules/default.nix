@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, lib, ... }:
 
 {
   # ============================================================
@@ -14,6 +14,16 @@
     "nix-command"
     "flakes"
   ];
+
+  nix.gc = {
+    automatic = lib.mkDefault true;
+    dates = lib.mkDefault "weekly";
+  };
+
+  # 只清理系统 profile，保留当前及之前 4 代。回滚后更新的代也会保留。
+  systemd.services.nix-gc.preStart = lib.mkIf config.nix.gc.automatic ''
+    ${config.nix.package.out}/bin/nix-env --profile /nix/var/nix/profiles/system --delete-generations +5
+  '';
 
   # 允许安装非自由软件包（如 VS Code、Steam 等）
   nixpkgs.config.allowUnfree = true;

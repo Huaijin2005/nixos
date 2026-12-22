@@ -77,10 +77,8 @@
       mode = "0640"; # root 可写, wheel 组可读
     };
 
-    # private.zsh 模板：生成 shell 环境变量文件
-    # 包含各种 API key，在 zshrc 中通过 source 加载
-    # ponytail: 写入 /etc 而非 ~/.zsh/ 是因为 sops-nix NixOS 模块
-    # 无法直接写入用户 home 目录（权限问题）
+    # Home Manager 读取模板的 path，将 ~/.zsh/private.zsh 链接到运行时文件。
+    # 各发行版共用同一份 .zshrc，未使用 sops-nix 时可手动维护该文件。
     templates."private-zsh" = {
       content = ''
         # ============================================================

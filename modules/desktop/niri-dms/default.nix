@@ -1,7 +1,7 @@
 { lib, ... }:
 
 {
-  # Niri 的 NixOS 模块提供门户后端，用户可从 dotfiles 选用路由规则。
+  # Niri 的 NixOS 模块提供默认门户后端。
   programs.niri.enable = lib.mkDefault true;
 
   services.displayManager.dux-greeter = {
